@@ -2,8 +2,6 @@
 
 A modern, responsive portfolio website built with React, featuring a beautiful glassmorphism design, smooth animations, and a comprehensive showcase of projects and skills.
 
-![Portfolio Preview](https://harsh-w.vercel.app/)
-
 ## ✨ Features
 
 ### 🎨 **Modern Design**
