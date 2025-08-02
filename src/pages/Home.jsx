@@ -4,6 +4,7 @@ import { TypeAnimation } from "react-type-animation";
 import { FaGithub, FaLinkedin, FaInstagram, FaPhone } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { socialLinks } from "../constants";
+import Resume from "../../HARSH-PATEL-Resume.pdf";
 
 const Home = () => {
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -34,11 +35,6 @@ const Home = () => {
 
   const handleViewWork = () => {
     navigate("/projects");
-  };
-
-  const handleDownloadResume = () => {
-    // You can add resume download functionality here
-    window.open("/HARSH-PATEL-Resume.pdf", "_blank");
   };
 
   return (
@@ -129,12 +125,14 @@ const Home = () => {
             >
               View My Work
             </button>
-            <button
-              onClick={handleDownloadResume}
+            <a
+              href={Resume}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 transform hover:scale-105"
             >
-              Download Resume
-            </button>
+              <span>Download Resume</span>
+            </a>
           </motion.div>
 
           {/* Social Links */}
