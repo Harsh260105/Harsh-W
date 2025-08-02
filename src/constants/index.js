@@ -173,7 +173,7 @@ export const socialLinks = [
 
 export const projects = [
     {
-        iconUrl: icons.stats,
+        iconUrl: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&h=600&fit=crop&crop=center",
         theme: 'btn-back-red',
         name: 'FinWise',
         techStack: "Next.js, Supabase, Prisma ORM, Gemini API, Custom AI Models, Clerk, Node.js, Express.js, MongoDB",
@@ -187,21 +187,7 @@ export const projects = [
         link: 'https://github.com/Harsh260105/FinWise',
     },
     {
-        iconUrl: icons.propertyO,
-        theme: 'btn-back-green',
-        name: 'Urban Axis',
-        techStack: "MERN Stack (MongoDB, Express.js, React.js, Node.js), React Router, Context API, Tailwind CSS, JWT, Cloudinary, Socket.io",
-        description: [
-            "Built a MERN stack real estate platform for property search and management.",
-            "Added authentication, media storage with Cloudinary, and interactive maps.",
-            "Integrated real-time chat using Socket.io for user communication.",
-            "Implemented AI-driven property recommendations."
-        ]
-        ,
-        link: 'https://github.com/Harsh260105/Urban-Axis',
-    },
-    {
-        iconUrl: icons.jobseekerT,
+        iconUrl: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&h=600&fit=crop&crop=center",
         theme: 'btn-back-blue',
         name: 'Engineers Depot',
         techStack: " MongoDB, Express.js, React.js, Node.js with JWT Auth, Tailwind CSS, Cloudinary",
@@ -215,7 +201,7 @@ export const projects = [
         link: 'https://github.com/Harsh260105/Engineers-Depot',
     },
     {
-        iconUrl: icons.quiz,
+        iconUrl: "https://plus.unsplash.com/premium_photo-1668736594225-55e292fdd95e?q=80&w=2080&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
         theme: 'btn-back-pink',
         name: 'ZapQuiz',
         techStack: "Node.js, Express, PostgreSQL, Prisma, Redis, Google Gemini API, Docker, Render",
@@ -228,6 +214,21 @@ export const projects = [
         ,
         link: 'https://github.com/Harsh260105/AiQuizzer',
     },
+
+    {
+        iconUrl: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&h=600&fit=crop&crop=center",
+        theme: 'btn-back-green',
+        name: 'Urban Axis',
+        techStack: "MERN Stack (MongoDB, Express.js, React.js, Node.js), React Router, Context API, Tailwind CSS, JWT, Cloudinary, Socket.io",
+        description: [
+            "Built a MERN stack real estate platform for property search and management.",
+            "Added authentication, media storage with Cloudinary, and interactive maps.",
+            "Integrated real-time chat using Socket.io for user communication.",
+            "Implemented AI-driven property recommendations."
+        ]
+        ,
+        link: 'https://github.com/Harsh260105/Urban-Axis',
+    }
     // {
     //     iconUrl: icons.estate,
     //     theme: 'btn-back-yellow',

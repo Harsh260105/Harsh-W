@@ -107,7 +107,7 @@ const Contact = () => {
 
   return (
     <PageTransition>
-      <section className="min-h-screen pt-20 pb-16">
+      <section className="min-h-screen pt-28 pb-16">
         {alert.show && <Alert {...alert} />}
 
         <div className="container mx-auto px-6">
@@ -118,7 +118,7 @@ const Contact = () => {
             transition={{ duration: 0.6 }}
             className="text-center mb-16"
           >
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent leading-tight pb-2">
               Get In Touch
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
@@ -134,7 +134,7 @@ const Contact = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <h2 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white">
+              <h2 className="text-3xl font-bold mb-8 text-gray-900 dark:text-white leading-tight pb-1">
                 Let's Connect
               </h2>
 
@@ -155,7 +155,7 @@ const Contact = () => {
                       <h3 className="font-semibold text-gray-900 dark:text-white">
                         {info.title}
                       </h3>
-                      <p className="text-gray-600 dark:text-gray-300">
+                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                         {info.value}
                       </p>
                     </div>
@@ -212,13 +212,13 @@ const Contact = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl"
             >
-              <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+              <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white leading-tight pb-1">
                 Send Message
               </h2>
 
               <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 leading-relaxed">
                     Name
                   </label>
                   <input
@@ -233,7 +233,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 leading-relaxed">
                     Email
                   </label>
                   <input
@@ -248,7 +248,7 @@ const Contact = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 leading-relaxed">
                     Message
                   </label>
                   <textarea
