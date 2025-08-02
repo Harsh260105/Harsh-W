@@ -275,7 +275,7 @@ const About = () => {
                       className="bg-white/10 dark:bg-gray-800/10 backdrop-blur-md rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-white/20 dark:border-gray-700/30 relative overflow-hidden group"
                     >
                       <div className="flex items-start space-x-6">
-                        <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <div className="w-16 h-16 bg-gradient-to-br from-blue-200 to-violet-200 rounded-xl flex items-center justify-center flex-shrink-0">
                           <img
                             src={experience.icon}
                             alt={experience.company_name}
