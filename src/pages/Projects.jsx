@@ -209,7 +209,7 @@ const Projects = () => {
           >
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div>
-                <div className="text-3xl font-bold mb-2">10+</div>
+                <div className="text-3xl font-bold mb-2">15+</div>
                 <div className="text-blue-100">Projects Completed</div>
               </div>
               <div>
