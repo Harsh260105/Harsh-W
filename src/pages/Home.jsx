@@ -88,9 +88,9 @@ const Home = () => {
           >
             <TypeAnimation
               sequence={[
-                "Full Stack Developer",
+                "Software Engineer",
                 2000,
-                "UI/UX Designer",
+                "Full Stack Developer",
                 2000,
                 "Problem Solver",
                 2000,
