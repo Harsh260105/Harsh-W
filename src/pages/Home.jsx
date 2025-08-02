@@ -42,8 +42,8 @@ const Home = () => {
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full opacity-20 blur-3xl animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-pink-400 to-orange-600 rounded-full opacity-20 blur-3xl animate-pulse delay-1000"></div>
         <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-full opacity-10 blur-3xl animate-pulse delay-500"></div>
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-pink-400 to-orange-600 rounded-full opacity-20 blur-3xl animate-pulse delay-1000"></div>
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
@@ -119,9 +119,25 @@ const Home = () => {
             transition={{ duration: 0.8, delay: 0.8 }}
             className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
           >
-            <button
+            {/* <button
               onClick={handleViewWork}
               className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+            >
+              View My Work
+            </button> */}
+            <button
+              onClick={handleViewWork}
+              className="
+                relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full
+                overflow-hidden
+                transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl
+                hover:from-blue-700 hover:to-purple-700
+                before:absolute before:top-0 before:-left-full before:w-full before:h-full
+                before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent
+                before:transform before:skew-x-[-45deg]
+                hover:before:left-full
+                before:transition-all before:duration-700
+              "
             >
               View My Work
             </button>
@@ -129,7 +145,17 @@ const Home = () => {
               href={Resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 transform hover:scale-105"
+              className="
+                relative px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold rounded-full
+                overflow-hidden
+                hover:bg-blue-100 hover:scale-105 dark:hover:bg-gray-800
+                transition-all duration-300
+                before:absolute before:top-0 before:-left-full before:w-full before:h-full
+                before:bg-gradient-to-r before:from-transparent before:via-white/30 dark:before:via-white/10 before:to-transparent
+                before:transform before:skew-x-[-45deg]
+                hover:before:left-full
+                before:transition-all before:duration-700
+              "
             >
               <span>Download Resume</span>
             </a>
