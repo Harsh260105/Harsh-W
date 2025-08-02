@@ -34,9 +34,9 @@ const ThemeToggle = () => {
         transition={{ duration: 0.3 }}
       >
         {darkMode ? (
-          <FaSun className="w-5 h-5 text-yellow-500" />
+          <FaSun className="w-4 h-4 text-yellow-500" />
         ) : (
-          <FaMoon className="w-5 h-5 text-gray-700" />
+          <FaMoon className="w-4 h-4 text-gray-700" />
         )}
       </motion.div>
     </motion.button>
