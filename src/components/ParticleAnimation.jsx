@@ -49,8 +49,8 @@ class Particle {
       }
     }
 
-    this.velocity.x *= 0.94;
-    this.velocity.y *= 0.94;
+    this.velocity.x *= 0.95;
+    this.velocity.y *= 0.95;
     this.current.x += this.velocity.x;
     this.current.y += this.velocity.y;
   }

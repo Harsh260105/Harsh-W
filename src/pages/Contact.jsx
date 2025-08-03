@@ -101,7 +101,7 @@ const Contact = () => {
     { icon: FaGithub, href: "https://github.com/Harsh260105", label: "GitHub" },
     {
       icon: FaLinkedin,
-      href: "https://linkedin.com/in/harsh-patel",
+      href: "https://www.linkedin.com/in/harshpatel2601/",
       label: "LinkedIn",
     },
     {
