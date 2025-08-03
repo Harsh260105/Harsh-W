@@ -105,6 +105,7 @@ const Projects = () => {
           </motion.div>
 
           {/* Projects Grid */}
+          {/* Projects Grid */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -119,10 +120,11 @@ const Projects = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 onHoverStart={() => setHoveredProject(project.name)}
                 onHoverEnd={() => setHoveredProject(null)}
-                className="group relative bg-white/10 dark:bg-gray-800/10 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-white/20 dark:border-gray-700/30"
+                // 1. Make the card a flex container with a column direction
+                className="group relative flex flex-col bg-white/10 dark:bg-gray-800/10 backdrop-blur-md rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-white/20 dark:border-gray-700/30"
               >
                 {/* Project Image */}
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-48 overflow-hidden flex-shrink-0">
                   <img
                     src={project.iconUrl}
                     alt={project.name}
@@ -133,58 +135,60 @@ const Projects = () => {
                 </div>
 
                 {/* Project Content */}
-                <div className="p-6">
-                  <div className="flex items-start justify-between mb-4">
-                    <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 leading-relaxed">
-                      {project.name}
-                    </h3>
-                    <span
-                      className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
-                        project.theme === "btn-back-red"
-                          ? "bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400"
-                          : project.theme === "btn-back-blue"
-                          ? "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
-                          : project.theme === "btn-back-green"
-                          ? "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
-                          : project.theme === "btn-back-pink"
-                          ? "bg-pink-100 text-pink-800 dark:bg-pink-900/20 dark:text-pink-400"
-                          : project.theme === "btn-back-yellow"
-                          ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400"
-                          : project.theme === "btn-back-orange"
-                          ? "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-400"
-                          : "bg-purple-100 text-purple-800 dark:bg-purple-900/20 dark:text-purple-400"
-                      }`}
-                    >
-                      {themeToCategory[project.theme] || project.theme}
-                    </span>
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex-grow">
+                    <div className="flex items-start justify-between mb-4">
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 leading-relaxed">
+                        {project.name}
+                      </h3>
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-medium capitalize flex-shrink-0 ${
+                          project.theme === "btn-back-red"
+                            ? "bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400"
+                            : project.theme === "btn-back-blue"
+                            ? "bg-blue-100 text-blue-800 dark:bg-blue-900/20 dark:text-blue-400"
+                            : project.theme === "btn-back-green"
+                            ? "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400"
+                            : project.theme === "btn-back-pink"
+                            ? "bg-pink-100 text-pink-800 dark:bg-pink-900/20 dark:text-pink-400"
+                            : project.theme === "btn-back-yellow"
+                            ? "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400"
+                            : project.theme === "btn-back-orange"
+                            ? "bg-orange-100 text-orange-800 dark:bg-orange-900/20 dark:text-orange-400"
+                            : "bg-purple-100 text-purple-800 dark:bg-purple-900/20 dark:text-purple-400"
+                        }`}
+                      >
+                        {themeToCategory[project.theme] || project.theme}
+                      </span>
+                    </div>
+
+                    {/* Tech Stack */}
+                    <div className="mb-4">
+                      <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+                        Tech Stack:
+                      </h4>
+                      <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                        {project.techStack}
+                      </p>
+                    </div>
+
+                    {/* Description */}
+                    <ul className="space-y-2 mb-6">
+                      {project.description
+                        .slice(0, 4)
+                        .map((point, pointIndex) => (
+                          <li
+                            key={pointIndex}
+                            className="text-sm text-gray-600 dark:text-gray-400 flex items-start space-x-2 leading-relaxed"
+                          >
+                            <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                    </ul>
                   </div>
 
-                  {/* Tech Stack */}
-                  <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
-                      Tech Stack:
-                    </h4>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                      {project.techStack}
-                    </p>
-                  </div>
-
-                  {/* Description */}
-                  <ul className="space-y-2 mb-6">
-                    {project.description
-                      .slice(0, 3)
-                      .map((point, pointIndex) => (
-                        <li
-                          key={pointIndex}
-                          className="text-sm text-gray-600 dark:text-gray-400 flex items-start space-x-2 leading-relaxed"
-                        >
-                          <span className="w-1.5 h-1.5 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                  </ul>
-
-                  {/* Project Links */}
+                  {/* Project Links (This will now always be at the bottom) */}
                   <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
                     <Link
                       to={project.link}
