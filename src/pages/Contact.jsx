@@ -80,14 +80,14 @@ const Contact = () => {
     {
       icon: FaEnvelope,
       title: "Email",
-      value: "harshpatel17079@gmail.com",
-      link: "mailto:harshpatel17079@gmail.com",
+      value: "harsh.work260@gmail.com",
+      link: "mailto:harsh.work260@gmail.com",
     },
     {
       icon: FaPhone,
       title: "Phone",
-      value: "+91 1234567890",
-      link: "tel:+911234567890",
+      value: "+91 9723247551",
+      link: "tel:+919723247551",
     },
     {
       icon: FaMapMarkerAlt,
