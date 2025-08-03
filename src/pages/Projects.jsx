@@ -61,23 +61,46 @@ const Projects = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex justify-center mb-12"
           >
-            <div className="bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg flex items-center space-x-2">
-              <FaFilter className="text-gray-500 dark:text-gray-400 ml-2" />
-              {categories.map((category) => (
-                <button
-                  key={category}
-                  onClick={() => setFilter(category)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 capitalize ${
-                    filter === category
-                      ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
-                      : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
-                  }`}
-                >
-                  {category === "all"
-                    ? "All"
-                    : themeToCategory[category] || category}
-                </button>
-              ))}
+            {/* The container needs to be relative to position the animated bubble */}
+            <div className="relative flex items-center bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg">
+              <FaFilter className="text-gray-500 dark:text-gray-400 ml-2 mr-2 flex-shrink-0" />
+              <div className="flex items-center space-x-2">
+                {categories.map((category) => (
+                  <button
+                    key={category}
+                    onClick={() => setFilter(category)}
+                    // Each button is a relative container for the text and the bubble
+                    className={`relative px-4 py-2 rounded-full text-sm font-medium transition-colors duration-300 capitalize
+                                ${
+                                  filter === category
+                                    ? "text-white" // Active text is white
+                                    : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                                }
+                              `}
+                  >
+                    {/* The text needs a higher z-index to appear above the bubble */}
+                    <span className="relative z-10">
+                      {category === "all"
+                        ? "All"
+                        : themeToCategory[category] || category}
+                    </span>
+
+                    {/* This is the animated bubble that moves between tabs */}
+                    {filter === category && (
+                      <motion.div
+                        layoutId="filterBubble"
+                        className="absolute inset-0 z-0 bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg"
+                        style={{ borderRadius: 9999 }} // Ensures it's always a perfect circle/pill
+                        transition={{
+                          type: "spring",
+                          stiffness: 350,
+                          damping: 30,
+                        }}
+                      />
+                    )}
+                  </button>
+                ))}
+              </div>
             </div>
           </motion.div>
 

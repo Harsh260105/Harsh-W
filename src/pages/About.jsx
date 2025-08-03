@@ -57,23 +57,36 @@ const About = () => {
 
           {/* Tab Navigation */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="flex justify-center mb-12"
           >
-            <div className="bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg">
+            <div className="relative flex bg-white dark:bg-gray-800 rounded-full p-2 shadow-lg">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 ${
-                    activeTab === tab.id
-                      ? "bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg"
-                      : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400"
+                  className={`relative px-6 py-3 rounded-full text-sm font-medium transition-colors duration-300 ${ 
+                    activeTab === tab.id 
+                    ? "text-white" 
+                    : "text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400" 
                   }`}
                 >
-                  {tab.label}
+                  <span className="relative z-10">{tab.label}</span>
+
+                  {activeTab === tab.id && (
+                    <motion.div
+                      layoutId="bubble"
+                      className="absolute inset-0 z-0 bg-gradient-to-r from-blue-600 to-purple-600 shadow-lg"
+                      style={{ borderRadius: 9999 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 350,
+                        damping: 30,
+                      }}
+                    />
+                  )}
                 </button>
               ))}
             </div>
