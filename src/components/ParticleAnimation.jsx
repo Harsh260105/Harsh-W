@@ -49,8 +49,8 @@ class Particle {
       }
     }
 
-    this.velocity.x *= 0.95;
-    this.velocity.y *= 0.95;
+    this.velocity.x *= 0.94;
+    this.velocity.y *= 0.94;
     this.current.x += this.velocity.x;
     this.current.y += this.velocity.y;
   }
@@ -133,7 +133,7 @@ export default function ParticleAnimation({ text, onAnimationComplete }) {
     init();
     animate();
 
-    const exitTimeout = setTimeout(() => setIsExiting(true), 4000);
+    const exitTimeout = setTimeout(() => setIsExiting(true), 6000);
     window.addEventListener('resize', init);
     window.addEventListener('mousemove', handleMouseMove);
 

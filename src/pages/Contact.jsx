@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import useAlert from "../hooks/useAleart";
@@ -20,6 +20,12 @@ const Contact = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const { alert, showAlert, hideAlert } = useAlert();
+
+  useEffect(() => {
+    if (alert.show) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [alert.show]);
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -57,7 +63,7 @@ const Contact = () => {
             email: "",
             message: "",
           });
-        }, 3500);
+        }, 2000);
       })
       .catch((error) => {
         setIsLoading(false);
