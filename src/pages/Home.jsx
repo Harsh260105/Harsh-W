@@ -1,192 +1,104 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { TypeAnimation } from "react-type-animation";
-import { FaGithub, FaLinkedin, FaInstagram, FaPhone } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
-import { socialLinks } from "../constants";
+import { Link } from "react-router-dom";
+import { FaArrowRight, FaGithub, FaLinkedin, FaFilePdf } from "react-icons/fa";
 import Resume from "../../HARSH-PATEL-Resume.pdf";
+import Reveal from "../components/Reveal";
+import { projects, experiences, certifications, socialLinks } from "../constants";
+import CTA from "../components/CTA";
+import { parseTech, slug } from "../components/tech";
+
+const gh = socialLinks.find((s) => s.name === "GitHub")?.link;
+const li = socialLinks.find((s) => s.name === "LinkedIn")?.link;
 
 const Home = () => {
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Map social links to icons
-  const getSocialIcon = (name) => {
-    switch (name.toLowerCase()) {
-      case "github":
-        return FaGithub;
-      case "linkedin":
-        return FaLinkedin;
-      case "instagram":
-        return FaInstagram;
-      case "contact":
-        return FaPhone;
-      default:
-        return FaGithub;
-    }
-  };
-
-  const handleViewWork = () => {
-    navigate("/projects");
-  };
-
+  const current = experiences[0];
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden pt-8">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-gradient-to-br from-blue-400 to-purple-600 rounded-full opacity-20 blur-3xl animate-pulse"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-full opacity-10 blur-3xl animate-pulse delay-500"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-gradient-to-tr from-pink-400 to-orange-600 rounded-full opacity-20 blur-3xl animate-pulse delay-1000"></div>
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center">
-          {/* Greeting with time */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-6"
-          >
-            <p className="text-lg text-gray-600 dark:text-gray-300 font-medium">
-              {currentTime.toLocaleTimeString("en-US", {
-                hour: "numeric",
-                minute: "2-digit",
-                hour12: true,
-              })}{" "}
-              • Welcome to my portfolio
-            </p>
-          </motion.div>
-
-          {/* Main heading */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-blue-800 to-purple-800 dark:from-white dark:via-blue-200 dark:to-purple-200 bg-clip-text text-transparent leading-tight pb-2"
-          >
-            Harsh Patel
-          </motion.h1>
-
-          {/* Animated subtitle */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mb-8"
-          >
-            <TypeAnimation
-              sequence={[
-                "Software Engineer",
-                2000,
-                "Full Stack Developer",
-                2000,
-                "Problem Solver",
-                2000,
-                "Creative Thinker",
-                2000,
-              ]}
-              wrapper="span"
-              speed={50}
-              className="text-2xl md:text-3xl font-medium text-gray-700 dark:text-gray-200"
-              repeat={Infinity}
-            />
-          </motion.div>
-
-          {/* Description */}
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto mb-12 leading-relaxed"
-          >
-            I craft digital experiences that combine elegant design with
-            powerful functionality. Passionate about creating innovative
-            solutions that make a difference in people's lives.
-          </motion.p>
-
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
-          >
-            {/* <button
-              onClick={handleViewWork}
-              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold rounded-full transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
-            >
-              View My Work
-            </button> */}
-            <button
-              onClick={handleViewWork}
-              className="
-                relative px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-full
-                overflow-hidden
-                transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl
-                hover:from-blue-700 hover:to-purple-700
-                before:absolute before:top-0 before:-left-full before:w-full before:h-full
-                before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent
-                before:transform before:skew-x-[-45deg]
-                hover:before:left-full
-                before:transition-all before:duration-700
-              "
-            >
-              View My Work
-            </button>
-            <a
-              href={Resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="
-                relative px-8 py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 font-semibold rounded-full
-                overflow-hidden
-                hover:bg-blue-100 hover:scale-105 dark:hover:bg-gray-800
-                transition-all duration-300
-                before:absolute before:top-0 before:-left-full before:w-full before:h-full
-                before:bg-gradient-to-r before:from-transparent before:via-white/30 dark:before:via-white/10 before:to-transparent
-                before:transform before:skew-x-[-45deg]
-                hover:before:left-full
-                before:transition-all before:duration-700
-              "
-            >
-              <span>Download Resume</span>
-            </a>
-          </motion.div>
-
-          {/* Social Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1 }}
-            className="flex justify-center space-x-6"
-          >
-            {socialLinks.map((social, index) => {
-              const IconComponent = getSocialIcon(social.name);
-              return (
-                <a
-                  key={index}
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-12 h-12 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 transform hover:scale-110 shadow-lg hover:shadow-xl"
-                  aria-label={social.name}
-                >
-                  <IconComponent className="w-5 h-5" />
-                </a>
-              );
-            })}
-          </motion.div>
+    <>
+      <section className="wrap pt-20 md:pt-32 pb-16 md:pb-24">
+        <p className="label mb-6">Harsh Patel</p>
+        <h1 className="text-[2.5rem] sm:text-5xl md:text-[3.75rem] max-w-[18ch] md:max-w-[20ch]">
+          Full-stack developer building web products, from the interface to the database.
+        </h1>
+        <p className="mt-8 max-w-[56ch] text-lg text-muted">
+          I'm a {current.title.toLowerCase()} at <span className="text-ink">{current.company_name}</span>, where I started as an intern in January 2026,
+          working with ASP.NET Core, Spring Boot and React. Outside work I build systems projects in Go and Python.
+        </p>
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <Link to="/projects" className="btn btn-solid">
+            Projects <FaArrowRight className="w-3 h-3" />
+          </Link>
+          <a href={Resume} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <FaFilePdf className="w-3.5 h-3.5" /> Resume
+          </a>
+          <a href={gh} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <FaGithub className="w-4 h-4" /> GitHub
+          </a>
+          <a href={li} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
+            <FaLinkedin className="w-4 h-4" /> LinkedIn
+          </a>
         </div>
-      </div>
-    </section>
+        <p className="mt-10 font-mono text-[13px] text-muted">
+          B.Tech Computer Engineering, CHARUSAT, 2026 · {certifications[0].name.split(" (")[0]}
+        </p>
+      </section>
+
+      <section className="wrap" aria-labelledby="work">
+        <div className="border-t border-rule py-12">
+        <Reveal className="flex items-baseline justify-between mb-8">
+          <h2 id="work" className="section-title">Selected work</h2>
+          <Link to="/projects" className="link text-sm">All projects →</Link>
+        </Reveal>
+        <ul>
+          {projects.map((p, i) => {
+            const { tags } = parseTech(p.techStack);
+            return (
+              <li key={p.name}>
+                <Reveal delay={i * 0.04}>
+                  <Link
+                    to={`/projects#${slug(p.name)}`}
+                    className="group grid md:grid-cols-[1fr_auto] gap-x-8 gap-y-2 py-6 border-t border-rule"
+                  >
+                    <div>
+                      <h3 className="text-xl md:text-2xl group-hover:text-accent transition-colors">
+                        {p.name}
+                        {p.status && <span className="ml-3 align-middle font-mono text-[11px] uppercase tracking-wider text-accent border border-accent rounded px-1.5 py-0.5">{p.status}</span>}
+                      </h3>
+                      <p className="mt-2 text-muted max-w-[62ch]">{p.description[0]}</p>
+                      <p className="mt-3 font-mono text-[12px] text-muted">{tags.slice(0, 5).join(" · ")}</p>
+                    </div>
+                    <span className="label md:text-right self-start md:pt-2">{p.category}</span>
+                  </Link>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+        </div>
+      </section>
+
+      <section className="wrap" aria-labelledby="exp">
+        <div className="border-t border-rule py-12">
+        <Reveal className="flex items-baseline justify-between mb-8">
+          <h2 id="exp" className="section-title">Experience</h2>
+          <Link to="/about" className="link text-sm">More about me →</Link>
+        </Reveal>
+        <ul>
+          {experiences.map((e) => (
+            <li key={`${e.title}-${e.company_name}`}>
+              <Reveal className="grid md:grid-cols-[200px_1fr] gap-1 md:gap-8 py-4 border-t border-rule">
+                <p className="font-mono text-[13px] text-muted">{e.date}</p>
+                <p>
+                  <span className="font-medium">{e.title}</span>
+                  <span className="text-muted">, {e.company_name}</span>
+                </p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+        </div>
+      </section>
+
+      <CTA />
+    </>
   );
 };
 

@@ -48,6 +48,17 @@ import employee from './employee.png'
 import ideas from './ideas.png'
 import income from './income.png'
 import jobseekerT from './job-seeker-thin.png'
+import csharp from './csharp.svg'
+import dotnet from './dotnet.svg'
+import spring from './spring.svg'
+import postgresql from './postgresql.svg'
+import sqlserver from './sqlserver.svg'
+import mysql from './mysql.svg'
+import docker from './docker.svg'
+import redis from './redis.svg'
+import zustand from './zustand.svg'
+import go from './go.svg'
+import fastapi from './fastapi.svg'
 
 export {
     css,
@@ -99,5 +110,16 @@ export {
     employee,
     ideas,
     income,
-    jobseekerT
+    jobseekerT,
+    csharp,
+    dotnet,
+    spring,
+    postgresql,
+    sqlserver,
+    mysql,
+    docker,
+    redis,
+    zustand,
+    go,
+    fastapi
 }
